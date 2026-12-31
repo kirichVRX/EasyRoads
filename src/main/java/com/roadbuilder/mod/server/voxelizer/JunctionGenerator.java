@@ -28,21 +28,21 @@ import java.util.*;
 public final class JunctionGenerator {
 
     public enum JunctionStyle {
-        FLUSH("Сглаженный (без бордюров)"),
-        ROUNDED("Обычный"),
-        SIGNALED("Светофорный"),
-        CITY("Городской (с переходами)"),
-        ROUNDABOUT("Кольцевой"),
-        CUSTOM("Пользовательский");
+        FLUSH("flush"),
+        ROUNDED("regular"),
+        SIGNALED("signaled"),
+        CITY("city"),
+        ROUNDABOUT("roundabout"),
+        CUSTOM("custom");
 
-        private final String label;
+        private final String keySuffix;
 
-        JunctionStyle(String label) {
-            this.label = label;
+        JunctionStyle(String keySuffix) {
+            this.keySuffix = keySuffix;
         }
 
         public String getLabel() {
-            return label;
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.junction_style." + keySuffix).getString();
         }
 
         public static JunctionStyle fromString(String name) {
@@ -51,9 +51,9 @@ public final class JunctionGenerator {
                 JunctionStyle parsed = valueOf(name.toUpperCase());
                 return parsed;
             } catch (Exception e) {
-                if ("REGULAR".equalsIgnoreCase(name) || "ОБЫЧНЫЙ".equalsIgnoreCase(name)) return ROUNDED;
-                if ("ROUNDABOUT".equalsIgnoreCase(name) || "КОЛЬЦЕВОЙ".equalsIgnoreCase(name) || name.toUpperCase().contains("КОЛЬЦ")) return ROUNDABOUT;
-                if ("CITY".equalsIgnoreCase(name) || "ГОРОДСКОЙ".equalsIgnoreCase(name) || name.toUpperCase().contains("ГОРОДСКОЙ")) return CITY;
+                if ("REGULAR".equalsIgnoreCase(name)) return ROUNDED;
+                if ("ROUNDABOUT".equalsIgnoreCase(name)) return ROUNDABOUT;
+                if ("CITY".equalsIgnoreCase(name)) return CITY;
                 return CITY;
             }
         }

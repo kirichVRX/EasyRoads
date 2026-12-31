@@ -104,11 +104,11 @@ public final class RoadCommands {
         savedData.addRoadSegment(startNode, endNode, curve, profile);
         RoadVoxelizer.voxelizeAndPlace(level, curve, preset);
 
-        source.sendSuccess(() -> Component.literal(
-                String.format("§a[RoadBuilder] Generated test road! Length: %.1fm. Graph now has %d nodes, %d edges.",
-                        curve.getApproximateLength(),
-                        savedData.getGraph().getNodeCount(),
-                        savedData.getGraph().getEdgeCount())
+        source.sendSuccess(() -> Component.translatable(
+                "roadbuilder.command.test_generated",
+                String.format(java.util.Locale.US, "%.1f", curve.getApproximateLength()),
+                savedData.getGraph().getNodeCount(),
+                savedData.getGraph().getEdgeCount()
         ), true);
 
         return 1;
@@ -117,10 +117,10 @@ public final class RoadCommands {
     private static int runStats(CommandSourceStack source) {
         ServerLevel level = source.getLevel();
         RoadGraphSavedData savedData = RoadGraphSavedData.get(level);
-        source.sendSuccess(() -> Component.literal(
-                String.format("§e[RoadBuilder] Graph Stats: %d nodes, %d edges.",
-                        savedData.getGraph().getNodeCount(),
-                        savedData.getGraph().getEdgeCount())
+        source.sendSuccess(() -> Component.translatable(
+                "roadbuilder.command.graph_stats",
+                savedData.getGraph().getNodeCount(),
+                savedData.getGraph().getEdgeCount()
         ), false);
         return 1;
     }
