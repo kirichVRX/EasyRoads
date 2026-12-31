@@ -41,30 +41,34 @@ public class ModularRoadPreset {
 
     // 1. Перекрёстки: обычный, городской (с переходами), кольцо
     public enum JunctionPresetStyle {
-        CITY("Городской (с переходами)"),
-        REGULAR("Обычный"),
-        ROUNDABOUT("Кольцевой");
+        CITY("junction_city"),
+        REGULAR("junction_regular"),
+        ROUNDABOUT("junction_roundabout");
 
-        private final String label;
-        JunctionPresetStyle(String label) { this.label = label; }
-        public String getLabel() { return label; }
+        private final String keySuffix;
+        JunctionPresetStyle(String keySuffix) { this.keySuffix = keySuffix; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.preset." + keySuffix).getString();
+        }
     }
 
     // 2. Фонари: стиль, расстояние, двусторонние на тротуаре, размещение
     public enum LampStyle {
-        DEFAULT("Стандартный", "Road_light_default"),
-        MODERN("Современный", "Road_light_modern"),
-        DARK("Тёмный", "Road_light_darck"),
-        OLD("Старинный", "Road_light_old"),
-        OFF("Выкл", "");
+        DEFAULT("default", "Road_light_default"),
+        MODERN("modern", "Road_light_modern"),
+        DARK("dark", "Road_light_darck"),
+        OLD("old", "Road_light_old"),
+        OFF("off", "");
 
-        private final String label;
+        private final String keySuffix;
         private final String schematicKey;
-        LampStyle(String label, String schematicKey) {
-            this.label = label;
+        LampStyle(String keySuffix, String schematicKey) {
+            this.keySuffix = keySuffix;
             this.schematicKey = schematicKey;
         }
-        public String getLabel() { return label; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.lamp_style." + keySuffix).getString();
+        }
         public String getSchematicKey() { return schematicKey; }
 
         public static LampStyle fromStringOrDefault(String raw, LampStyle fallback) {
@@ -81,13 +85,15 @@ public class ModularRoadPreset {
     }
 
     public enum LampPlacement {
-        BOTH_SIDES("С двух сторон"),
-        STAGGERED("В шахматном порядке"),
-        DIVIDER_ONLY("Только разделитель");
+        BOTH_SIDES("both_sides"),
+        STAGGERED("staggered"),
+        DIVIDER_ONLY("divider_only");
 
-        private final String label;
-        LampPlacement(String label) { this.label = label; }
-        public String getLabel() { return label; }
+        private final String keySuffix;
+        LampPlacement(String keySuffix) { this.keySuffix = keySuffix; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.lamp_placement." + keySuffix).getString();
+        }
 
         public static LampPlacement fromStringOrDefault(String raw, LampPlacement fallback) {
             if (raw == null || raw.isBlank()) return fallback;
@@ -101,20 +107,22 @@ public class ModularRoadPreset {
 
     // 3. Отбойники / ограждения: стили и привязка 2-го слоя на элементах
     public enum GuardrailStyle {
-        NONE("Нет", ""),
-        IRON("Металлическое", "Road_wall_iron"),
-        ANVIL("Отбойник (наковальни)", "Road_wall_anvil"),
-        BAMBOO("Бамбуковое", "Road_wall_bambook"),
-        DIORITE("Диоритовое", "Road_wall_diorite"),
-        GLASS("Стеклянное", "Road_wall_glass");
+        NONE("none", ""),
+        IRON("iron", "Road_wall_iron"),
+        ANVIL("anvil", "Road_wall_anvil"),
+        BAMBOO("bamboo", "Road_wall_bambook"),
+        DIORITE("diorite", "Road_wall_diorite"),
+        GLASS("glass", "Road_wall_glass");
 
-        private final String label;
+        private final String keySuffix;
         private final String schematicKey;
-        GuardrailStyle(String label, String schematicKey) {
-            this.label = label;
+        GuardrailStyle(String keySuffix, String schematicKey) {
+            this.keySuffix = keySuffix;
             this.schematicKey = schematicKey;
         }
-        public String getLabel() { return label; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.guardrail_style." + keySuffix).getString();
+        }
         public String getSchematicKey() { return schematicKey; }
 
         public static GuardrailStyle fromStringOrDefault(String raw, GuardrailStyle fallback) {
@@ -132,15 +140,17 @@ public class ModularRoadPreset {
     }
 
     public enum GuardrailPlacement {
-        NONE("Нет"),
-        INNER("К дороге"),
-        OUTER("От дороги"),
-        CENTER("По центру"),
-        BOTH("Оба края");
+        NONE("none"),
+        INNER("inner"),
+        OUTER("outer"),
+        CENTER("center"),
+        BOTH("both");
 
-        private final String label;
-        GuardrailPlacement(String label) { this.label = label; }
-        public String getLabel() { return label; }
+        private final String keySuffix;
+        GuardrailPlacement(String keySuffix) { this.keySuffix = keySuffix; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.guardrail_placement." + keySuffix).getString();
+        }
 
         public static GuardrailPlacement fromStringOrDefault(String raw, GuardrailPlacement fallback) {
             if (raw == null || raw.isBlank()) return fallback;
@@ -154,28 +164,30 @@ public class ModularRoadPreset {
 
     // 3b. Озеленение (2-й слой: деревья и кусты по элементам стека)
     public enum GreeneryStyle {
-        NONE("Нет", null, false, false),
-        OAK("Дуб", "Road_Greens_oak", true, false),
-        PALM("Пальма", "Road_Greens_palm", true, false),
-        SMALL("Деревце", "Road_Greens_smal", true, false),
-        POPLAR("Тополь", "Road_Greens_topol", true, false),
-        TREE_MIX("Микс деревьев", null, true, false),
-        BUSH_LIGHT("Куст с фонарём", "Road_Greens_light", false, true),
-        BUSH_WALL("Живая изгородь", "Road_Greens_wall", false, true);
+        NONE("none", null, false, false),
+        OAK("oak", "Road_Greens_oak", true, false),
+        PALM("palm", "Road_Greens_palm", true, false),
+        SMALL("small", "Road_Greens_smal", true, false),
+        POPLAR("poplar", "Road_Greens_topol", true, false),
+        TREE_MIX("tree_mix", null, true, false),
+        BUSH_LIGHT("bush_light", "Road_Greens_light", false, true),
+        BUSH_WALL("bush_wall", "Road_Greens_wall", false, true);
 
-        private final String label;
+        private final String keySuffix;
         private final String schematicKey;
         private final boolean tree;
         private final boolean bush;
 
-        GreeneryStyle(String label, String schematicKey, boolean tree, boolean bush) {
-            this.label = label;
+        GreeneryStyle(String keySuffix, String schematicKey, boolean tree, boolean bush) {
+            this.keySuffix = keySuffix;
             this.schematicKey = schematicKey;
             this.tree = tree;
             this.bush = bush;
         }
 
-        public String getLabel() { return label; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.greenery." + keySuffix).getString();
+        }
         public String getSchematicKey() { return schematicKey; }
         public boolean isTree() { return tree; }
         public boolean isBush() { return bush; }
@@ -205,13 +217,15 @@ public class ModularRoadPreset {
 
     // 4. Насыпь: форма (лесенка 2/1 блок или прямой фундамент), материал
     public enum EmbankmentShape {
-        STEPPED("Лесенка (2 бл.)"),
-        STEPPED_ONE("Лесенка (1 бл.)"),
-        WALL("Прямой фундамент");
+        STEPPED("stepped"),
+        STEPPED_ONE("stepped_one"),
+        WALL("wall");
 
-        private final String label;
-        EmbankmentShape(String label) { this.label = label; }
-        public String getLabel() { return label; }
+        private final String keySuffix;
+        EmbankmentShape(String keySuffix) { this.keySuffix = keySuffix; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.embankment_shape." + keySuffix).getString();
+        }
 
         public static EmbankmentShape fromStringOrDefault(String raw, EmbankmentShape fallback) {
             if (raw == null || raw.isBlank()) return fallback;
@@ -226,15 +240,17 @@ public class ModularRoadPreset {
     }
 
     public enum EmbankmentMaterial {
-        EARTH("Земля / газон"),
-        CRUSHED_STONE("Щебень"),
-        STONE("Камень"),
-        DEEPSLATE("Сланец (микс)"),
-        DIORITE("Диорит (микс)");
+        EARTH("earth"),
+        CRUSHED_STONE("crushed_stone"),
+        STONE("stone"),
+        DEEPSLATE("deepslate"),
+        DIORITE("diorite");
 
-        private final String label;
-        EmbankmentMaterial(String label) { this.label = label; }
-        public String getLabel() { return label; }
+        private final String keySuffix;
+        EmbankmentMaterial(String keySuffix) { this.keySuffix = keySuffix; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.embankment_material." + keySuffix).getString();
+        }
         public boolean isSteppedMaterial() { return this == EARTH || this == CRUSHED_STONE; }
         public boolean isWallMaterial() { return !isSteppedMaterial(); }
 
@@ -253,12 +269,14 @@ public class ModularRoadPreset {
 
     // 5. Откосы выемок: форма (лесенка 2 бл. / плоская стена до 8 блоков, затем 1 бл.) и материал (первые 8 блоков)
     public enum SlopeStyle {
-        STAIR("Лесенка (2 бл.)"),
-        FLAT("Плоский (стена)");
+        STAIR("stair"),
+        FLAT("flat");
 
-        private final String label;
-        SlopeStyle(String label) { this.label = label; }
-        public String getLabel() { return label; }
+        private final String keySuffix;
+        SlopeStyle(String keySuffix) { this.keySuffix = keySuffix; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.slope_style." + keySuffix).getString();
+        }
 
         public static SlopeStyle fromStringOrDefault(String raw, SlopeStyle fallback) {
             if (raw == null || raw.isBlank()) return fallback;
@@ -273,14 +291,16 @@ public class ModularRoadPreset {
     }
 
     public enum SlopeMaterial {
-        WORLD("Блоки мира"),
-        STONE("Камень"),
-        DEEPSLATE("Сланец (микс)"),
-        DIORITE("Диорит (микс)");
+        WORLD("world"),
+        STONE("stone"),
+        DEEPSLATE("deepslate"),
+        DIORITE("diorite");
 
-        private final String label;
-        SlopeMaterial(String label) { this.label = label; }
-        public String getLabel() { return label; }
+        private final String keySuffix;
+        SlopeMaterial(String keySuffix) { this.keySuffix = keySuffix; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.slope_material." + keySuffix).getString();
+        }
         public boolean isStairOnly() { return this == WORLD; }
 
         public static SlopeMaterial fromStringOrDefault(String raw, SlopeMaterial fallback) {
@@ -295,12 +315,14 @@ public class ModularRoadPreset {
 
     // 6. Туннели: форма
     public enum TunnelShape {
-        CIRCLE("Круглый"),
-        FLAT("Плоский");
+        CIRCLE("circle"),
+        FLAT("flat");
 
-        private final String label;
-        TunnelShape(String label) { this.label = label; }
-        public String getLabel() { return label; }
+        private final String keySuffix;
+        TunnelShape(String keySuffix) { this.keySuffix = keySuffix; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.tunnel_shape." + keySuffix).getString();
+        }
 
         public static TunnelShape fromStringOrDefault(String raw, TunnelShape fallback) {
             if (raw == null || raw.isBlank()) return fallback;
@@ -317,38 +339,44 @@ public class ModularRoadPreset {
 
     // 7. Эстакады: стиль опор
     public enum PillarStyle {
-        STANDARD("Стандартные пилоны"),
-        DOUBLE("Двойные опоры"),
-        ARCH("Арочные опоры");
+        STANDARD("standard"),
+        DOUBLE("double"),
+        ARCH("arch");
 
-        private final String label;
-        PillarStyle(String label) { this.label = label; }
-        public String getLabel() { return label; }
+        private final String keySuffix;
+        PillarStyle(String keySuffix) { this.keySuffix = keySuffix; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.pillar_style." + keySuffix).getString();
+        }
     }
 
     // 8. Бордюры: стиль
     public enum CurbPalette {
-        ANDESITE("Андезит"),
-        BRICK_GRANITE("Кирпич и гранит"),
-        MUD_BRICK("Саманный кирпич"),
-        DIORITE("Диорит");
+        ANDESITE("andesite"),
+        BRICK_GRANITE("brick_granite"),
+        MUD_BRICK("mud_brick"),
+        DIORITE("diorite");
 
-        private final String label;
-        CurbPalette(String label) { this.label = label; }
-        public String getLabel() { return label; }
+        private final String keySuffix;
+        CurbPalette(String keySuffix) { this.keySuffix = keySuffix; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.curb_palette." + keySuffix).getString();
+        }
     }
 
     // 9. Тротуары: стиль
     public enum SidewalkPalette {
-        MOSAIC("Городская мозаика"),
-        WARM_BRICK("Тёплая брусчатка"),
-        DEEPSLATE("Тёмный сланец"),
-        STONE("Сплошной камень"),
-        DIORITE("Светлый диорит");
+        MOSAIC("mosaic"),
+        WARM_BRICK("warm_brick"),
+        DEEPSLATE("deepslate"),
+        STONE("stone"),
+        DIORITE("diorite");
 
-        private final String label;
-        SidewalkPalette(String label) { this.label = label; }
-        public String getLabel() { return label; }
+        private final String keySuffix;
+        SidewalkPalette(String keySuffix) { this.keySuffix = keySuffix; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable("roadbuilder.sidewalk_palette." + keySuffix).getString();
+        }
     }
 
     private String id;
@@ -420,7 +448,7 @@ public class ModularRoadPreset {
     }
 
     public static ModularRoadPreset createCountryRoad() {
-        ModularRoadPreset preset = new ModularRoadPreset("country_road", "Сountry road");
+        ModularRoadPreset preset = new ModularRoadPreset("country_road", "Country road");
         preset.stack.add(new RoadStackElement(RoadElementType.SHOULDER, 3));
         preset.stack.add(new RoadStackElement(RoadElementType.CURB, 1));
         preset.stack.add(new RoadStackElement(RoadElementType.LANE, 4));
@@ -617,7 +645,7 @@ public class ModularRoadPreset {
             if (single == null) {
                 single = s;
             } else if (single != s) {
-                return "Раздельно";
+                return net.minecraft.network.chat.Component.translatable("roadbuilder.gui.mixed").getString();
             }
         }
         return (single != null) ? single.getLabel() : GuardrailStyle.NONE.getLabel();
@@ -762,7 +790,7 @@ public class ModularRoadPreset {
             if (single == null) {
                 single = s;
             } else if (single != s) {
-                return "Раздельно";
+                return net.minecraft.network.chat.Component.translatable("roadbuilder.gui.mixed").getString();
             }
         }
         return (single != null) ? single.getLabel() : GreeneryStyle.NONE.getLabel();

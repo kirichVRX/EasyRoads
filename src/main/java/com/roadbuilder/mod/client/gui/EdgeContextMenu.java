@@ -82,8 +82,8 @@ public class EdgeContextMenu extends Screen {
     }
 
     private Component getPresetButtonLabel() {
-        if (presets.isEmpty()) return Component.literal("Preset: none");
-        return Component.literal("Preset: " + presets.get(selectedPresetIndex).getDisplayName());
+        if (presets.isEmpty()) return Component.translatable("roadbuilder.gui.preset_none");
+        return Component.translatable("roadbuilder.gui.preset_value", presets.get(selectedPresetIndex).getDisplayName());
     }
 
     @Override
@@ -106,10 +106,10 @@ public class EdgeContextMenu extends Screen {
         guiGraphics.drawString(this.font, this.title, menuX + 12, menuY + 8, 0xFF88C0D0, false);
 
         // Edge info
-        String infoStr = String.format(java.util.Locale.US, "Length: %.1f m | Width: %.1f m",
-                edge.getCurve().getApproximateLength(),
-                edge.getProfile().getWidth());
-        guiGraphics.drawString(this.font, infoStr, menuX + 12, menuY + 24, 0xFFECEFF4, false);
+        Component info = Component.translatable("roadbuilder.gui.edge_dimensions",
+                String.format(java.util.Locale.US, "%.1f", edge.getCurve().getApproximateLength()),
+                String.format(java.util.Locale.US, "%.1f", edge.getProfile().getWidth()));
+        guiGraphics.drawString(this.font, info, menuX + 12, menuY + 24, 0xFFECEFF4, false);
 
         super.render(guiGraphics, mouseX, mouseY, partialTick);
     }

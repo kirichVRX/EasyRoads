@@ -140,22 +140,25 @@ public class RoundaboutConfigScreen extends Screen {
         guiGraphics.drawString(this.font, this.title, panelX + 12, panelY + 10, 0xFFECEFF4, false);
 
         // Outer radius label
-        String rOutStr = String.format(java.util.Locale.US, "Outer Radius: %.1f m", this.outerRadius);
-        int rOutW = this.font.width(rOutStr);
-        guiGraphics.drawString(this.font, rOutStr, centerX - rOutW / 2, panelY + 32, 0xFF88C0D0, false);
+        Component rOut = Component.translatable("roadbuilder.gui.outer_radius_m", String.format(java.util.Locale.US, "%.1f", this.outerRadius));
+        int rOutW = this.font.width(rOut);
+        guiGraphics.drawString(this.font, rOut, centerX - rOutW / 2, panelY + 32, 0xFF88C0D0, false);
 
         // Inner radius label
-        String rInStr = String.format(java.util.Locale.US, "Inner Island: %.1f m", this.innerRadius);
-        int rInW = this.font.width(rInStr);
-        guiGraphics.drawString(this.font, rInStr, centerX - rInW / 2, panelY + 72, 0xFFA3BE8C, false);
+        Component rIn = Component.translatable("roadbuilder.gui.inner_island_m", String.format(java.util.Locale.US, "%.1f", this.innerRadius));
+        int rInW = this.font.width(rIn);
+        guiGraphics.drawString(this.font, rIn, centerX - rInW / 2, panelY + 72, 0xFFA3BE8C, false);
 
         // Lanes label
-        String laneStr = "Lanes: " + this.laneCount;
-        int laneW = this.font.width(laneStr);
-        guiGraphics.drawString(this.font, laneStr, centerX - laneW / 2, panelY + 112, 0xFFEBCB8B, false);
+        Component lane = Component.translatable("roadbuilder.gui.lanes", this.laneCount);
+        int laneW = this.font.width(lane);
+        guiGraphics.drawString(this.font, lane, centerX - laneW / 2, panelY + 112, 0xFFEBCB8B, false);
 
         // Position coordinates info
-        String posInfo = String.format(java.util.Locale.US, "Pos: %.1f, %.1f, %.1f", position.x, position.y, position.z);
+        Component posInfo = Component.translatable("roadbuilder.gui.position",
+                String.format(java.util.Locale.US, "%.1f", position.x),
+                String.format(java.util.Locale.US, "%.1f", position.y),
+                String.format(java.util.Locale.US, "%.1f", position.z));
         guiGraphics.drawString(this.font, posInfo, panelX + 12, panelY + 152, 0xFF888888, false);
 
         super.render(guiGraphics, mouseX, mouseY, partialTick);

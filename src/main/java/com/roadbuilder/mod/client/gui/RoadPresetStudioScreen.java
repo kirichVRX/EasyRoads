@@ -59,7 +59,7 @@ public class RoadPresetStudioScreen extends Screen {
     private EditBox nameEditBox;
 
     public RoadPresetStudioScreen() {
-        super(Component.literal("Road Preset Studio"));
+        super(Component.translatable("roadbuilder.gui.studio_title"));
     }
 
     @Override
@@ -195,112 +195,104 @@ public class RoadPresetStudioScreen extends Screen {
             int btnH = 20;
             boolean inScrollArea = mouseX >= x + 4 && mouseX <= x + panelW - 4 && mouseY >= contentY && mouseY <= contentY + contentH;
 
-            // 1. ПЕРЕКРЕСТКИ
-            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, "ПЕРЕКРЁСТКИ", SECTION_COLLAPSED[0], inScrollArea, mouseX, mouseY);
+            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, Component.translatable("roadbuilder.gui.category_junctions").getString(), SECTION_COLLAPSED[0], inScrollArea, mouseX, mouseY);
             curY += 18;
             if (!SECTION_COLLAPSED[0]) {
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Стиль: " + active.getJunctionStyle().getLabel(), mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.style_value", active.getJunctionStyle().getLabel()).getString(), mouseX, mouseY);
                 curY += 24;
             }
 
-            // 2. ФОНАРИ
-            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, "ОСВЕЩЕНИЕ (ФОНАРИ)", SECTION_COLLAPSED[1], inScrollArea, mouseX, mouseY);
+            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, Component.translatable("roadbuilder.gui.category_lamps").getString(), SECTION_COLLAPSED[1], inScrollArea, mouseX, mouseY);
             curY += 18;
             if (!SECTION_COLLAPSED[1]) {
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Фонари: " + active.getLampStyle().getLabel(), mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.lamps_value", active.getLampStyle().getLabel()).getString(), mouseX, mouseY);
                 curY += 24;
                 if (active.getLampStyle() != ModularRoadPreset.LampStyle.OFF) {
-                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Шаг фонарей: " + active.getLampSpacing() + "м", mouseX, mouseY);
+                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.lamp_spacing_m", active.getLampSpacing()).getString(), mouseX, mouseY);
                     curY += 24;
                     drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH,
-                            "Тротуар: " + (active.isSidewalkDoubleLamps() ? "Двусторонние" : "Односторонние"), mouseX, mouseY);
+                            Component.translatable("roadbuilder.gui.sidewalk_lamps_value",
+                                    Component.translatable(active.isSidewalkDoubleLamps() ? "roadbuilder.gui.double_sided" : "roadbuilder.gui.single_sided").getString()).getString(), mouseX, mouseY);
                     curY += 24;
-                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Схема: " + active.getLampPlacement().getLabel(), mouseX, mouseY);
+                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.pattern_value", active.getLampPlacement().getLabel()).getString(), mouseX, mouseY);
                     curY += 24;
                 }
             }
 
-            // 3. ОГРАЖДЕНИЯ
-            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, "ОГРАЖДЕНИЯ", SECTION_COLLAPSED[2], inScrollArea, mouseX, mouseY);
+            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, Component.translatable("roadbuilder.gui.category_guardrails").getString(), SECTION_COLLAPSED[2], inScrollArea, mouseX, mouseY);
             curY += 18;
             if (!SECTION_COLLAPSED[2]) {
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Все барьеры: " + active.getGuardrailSummaryLabel(), mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.all_guardrails_value", active.getGuardrailSummaryLabel()).getString(), mouseX, mouseY);
                 curY += 24;
-                drawToggleButton(guiGraphics, x + 8, curY, btnW, btnH, "Шумовой барьер", active.isNoiseWallEnabled(), mouseX, mouseY);
+                drawToggleButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.noise_wall").getString(), active.isNoiseWallEnabled(), mouseX, mouseY);
                 curY += 24;
             }
 
-            // 4. ОЗЕЛЕНЕНИЕ (2-й слой: деревья и кусты)
-            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, "ОЗЕЛЕНЕНИЕ", SECTION_COLLAPSED[3], inScrollArea, mouseX, mouseY);
+            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, Component.translatable("roadbuilder.gui.category_greenery").getString(), SECTION_COLLAPSED[3], inScrollArea, mouseX, mouseY);
             curY += 18;
             if (!SECTION_COLLAPSED[3]) {
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Все: " + active.getGreenerySummaryLabel(), mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.all_value", active.getGreenerySummaryLabel()).getString(), mouseX, mouseY);
                 curY += 24;
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Шаг деревьев: " + active.getTreeSpacing() + "м", mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.tree_spacing_m", active.getTreeSpacing()).getString(), mouseX, mouseY);
                 curY += 24;
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Шаг кустов: " + active.getBushSpacing() + "м", mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.bush_spacing_m", active.getBushSpacing()).getString(), mouseX, mouseY);
                 curY += 24;
             }
 
-            // 5. НАСЫПЬ
-            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, "НАСЫПЬ", SECTION_COLLAPSED[4], inScrollArea, mouseX, mouseY);
+            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, Component.translatable("roadbuilder.gui.category_embankment").getString(), SECTION_COLLAPSED[4], inScrollArea, mouseX, mouseY);
             curY += 18;
             if (!SECTION_COLLAPSED[4]) {
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Режим: " + active.getEmbankmentMode().getLabel(), mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.mode_value", active.getEmbankmentMode().getLabel()).getString(), mouseX, mouseY);
                 curY += 24;
                 if (active.getEmbankmentMode() != ModularRoadPreset.ToggleMode.OFF) {
-                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Форма: " + active.getEmbankmentShape().getLabel(), mouseX, mouseY);
+                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.shape_value", active.getEmbankmentShape().getLabel()).getString(), mouseX, mouseY);
                     curY += 24;
-                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Материал: " + active.getEmbankmentMaterial().getLabel(), mouseX, mouseY);
+                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.material_value", active.getEmbankmentMaterial().getLabel()).getString(), mouseX, mouseY);
                     curY += 24;
                 }
             }
 
-            // 6. ОТКОСЫ
-            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, "ОТКОСЫ ВЫЕМОК", SECTION_COLLAPSED[5], inScrollArea, mouseX, mouseY);
+            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, Component.translatable("roadbuilder.gui.category_slopes").getString(), SECTION_COLLAPSED[5], inScrollArea, mouseX, mouseY);
             curY += 18;
             if (!SECTION_COLLAPSED[5]) {
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Режим: " + active.getSlopeMode().getLabel(), mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.mode_value", active.getSlopeMode().getLabel()).getString(), mouseX, mouseY);
                 curY += 24;
                 if (active.getSlopeMode() != ModularRoadPreset.ToggleMode.OFF) {
-                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Форма: " + active.getSlopeStyle().getLabel(), mouseX, mouseY);
+                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.shape_value", active.getSlopeStyle().getLabel()).getString(), mouseX, mouseY);
                     curY += 24;
-                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Материал: " + active.getSlopeMaterial().getLabel(), mouseX, mouseY);
+                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.material_value", active.getSlopeMaterial().getLabel()).getString(), mouseX, mouseY);
                     curY += 24;
                 }
             }
 
-            // 7. ТОННЕЛИ
-            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, "ТОННЕЛИ", SECTION_COLLAPSED[6], inScrollArea, mouseX, mouseY);
+            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, Component.translatable("roadbuilder.gui.category_tunnels").getString(), SECTION_COLLAPSED[6], inScrollArea, mouseX, mouseY);
             curY += 18;
             if (!SECTION_COLLAPSED[6]) {
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Режим: " + active.getTunnelMode().getLabel(), mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.mode_value", active.getTunnelMode().getLabel()).getString(), mouseX, mouseY);
                 curY += 24;
                 if (active.getTunnelMode() != ModularRoadPreset.Mode.OFF) {
-                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Форма свода: " + active.getTunnelShape().getLabel(), mouseX, mouseY);
+                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.arch_shape_value", active.getTunnelShape().getLabel()).getString(), mouseX, mouseY);
                     curY += 24;
                 }
             }
 
-            // 8. ЭСТАКАДЫ
-            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, "ЭСТАКАДЫ (МОСТЫ)", SECTION_COLLAPSED[7], inScrollArea, mouseX, mouseY);
+            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, Component.translatable("roadbuilder.gui.category_viaducts").getString(), SECTION_COLLAPSED[7], inScrollArea, mouseX, mouseY);
             curY += 18;
             if (!SECTION_COLLAPSED[7]) {
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Режим: " + active.getViaductMode().getLabel(), mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.mode_value", active.getViaductMode().getLabel()).getString(), mouseX, mouseY);
                 curY += 24;
                 if (active.getViaductMode() != ModularRoadPreset.Mode.OFF) {
-                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Опоры: " + active.getPillarStyle().getLabel(), mouseX, mouseY);
+                    drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.pillars_value", active.getPillarStyle().getLabel()).getString(), mouseX, mouseY);
                     curY += 24;
                 }
             }
 
-            // 9. БОРДЮРЫ И ТРОТУАРЫ
-            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, "БОРДЮРЫ И ТРОТУАРЫ", SECTION_COLLAPSED[8], inScrollArea, mouseX, mouseY);
+            renderCategoryHeader(guiGraphics, x + 8, curY, btnW, Component.translatable("roadbuilder.gui.category_curbs_sidewalks").getString(), SECTION_COLLAPSED[8], inScrollArea, mouseX, mouseY);
             curY += 18;
             if (!SECTION_COLLAPSED[8]) {
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Бордюры: " + active.getCurbPalette().getLabel(), mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.curbs_value", active.getCurbPalette().getLabel()).getString(), mouseX, mouseY);
                 curY += 24;
-                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, "Тротуары: " + active.getSidewalkPalette().getLabel(), mouseX, mouseY);
+                drawSettingButton(guiGraphics, x + 8, curY, btnW, btnH, Component.translatable("roadbuilder.gui.sidewalks_value", active.getSidewalkPalette().getLabel()).getString(), mouseX, mouseY);
                 curY += 24;
             }
 
@@ -407,7 +399,7 @@ public class RoadPresetStudioScreen extends Screen {
         int h0 = 46;
         guiGraphics.fill(x, y0, x + panelW, y0 + h0, 0xEE1E2436);
         guiGraphics.fill(x, y0, x + panelW, y0 + 2, 0xFF354466);
-        guiGraphics.drawString(this.font, Component.translatable("roadbuilder.gui.preset_name", "Название пресета").getString(), x + 10, y0 + 6, 0xFFFFFFFF, false);
+        guiGraphics.drawString(this.font, Component.translatable("roadbuilder.gui.preset_name"), x + 10, y0 + 6, 0xFFFFFFFF, false);
 
         // Card 1: Отображение в предпросмотре (все настройки профиля переехали в левую панель)
         int y1 = y0 + h0 + 8;
@@ -436,8 +428,8 @@ public class RoadPresetStudioScreen extends Screen {
             int tab1X = x + panelW - 102;
             int tab2X = x + panelW - 52;
             int tabY = y2 + 5;
-            drawPillButton(guiGraphics, tab1X, tabY, 48, 14, "Барьеры", rightLayerTab == 0, mouseX, mouseY);
-            drawPillButton(guiGraphics, tab2X, tabY, 44, 14, "Зелень", rightLayerTab == 1, mouseX, mouseY);
+            drawPillButton(guiGraphics, tab1X, tabY, 48, 14, Component.translatable("roadbuilder.gui.tab_guardrails").getString(), rightLayerTab == 0, mouseX, mouseY);
+            drawPillButton(guiGraphics, tab2X, tabY, 44, 14, Component.translatable("roadbuilder.gui.tab_greenery").getString(), rightLayerTab == 1, mouseX, mouseY);
 
             String title = getElementShortLabel(sel);
             int maxTitleW = tab1X - (x + 12);
@@ -455,42 +447,42 @@ public class RoadPresetStudioScreen extends Screen {
             int r3Y = r2Y + 24;
 
             if (rightLayerTab == 0) {
-                drawPillButton(guiGraphics, x + 8, r1Y, wRow1, 20, "Нет",
+                drawPillButton(guiGraphics, x + 8, r1Y, wRow1, 20, Component.translatable("roadbuilder.guardrail_placement.none").getString(),
                         sel.getGuardrail() == ModularRoadPreset.GuardrailPlacement.NONE, mouseX, mouseY);
-                drawPillButton(guiGraphics, x + 8 + wRow1 + gap, r1Y, innerW - wRow1 - gap, 20, "По центру",
+                drawPillButton(guiGraphics, x + 8 + wRow1 + gap, r1Y, innerW - wRow1 - gap, 20, Component.translatable("roadbuilder.guardrail_placement.center").getString(),
                         sel.getGuardrail() == ModularRoadPreset.GuardrailPlacement.CENTER, mouseX, mouseY);
 
-                drawPillButton(guiGraphics, x + 8, r2Y, wRow2, 20, "К дороге",
+                drawPillButton(guiGraphics, x + 8, r2Y, wRow2, 20, Component.translatable("roadbuilder.guardrail_placement.inner").getString(),
                         sel.getGuardrail() == ModularRoadPreset.GuardrailPlacement.INNER, mouseX, mouseY);
-                drawPillButton(guiGraphics, x + 8 + wRow2 + gap, r2Y, wRow2, 20, "От дороги",
+                drawPillButton(guiGraphics, x + 8 + wRow2 + gap, r2Y, wRow2, 20, Component.translatable("roadbuilder.guardrail_placement.outer").getString(),
                         sel.getGuardrail() == ModularRoadPreset.GuardrailPlacement.OUTER, mouseX, mouseY);
-                drawPillButton(guiGraphics, x + 8 + (wRow2 + gap) * 2, r2Y, innerW - (wRow2 + gap) * 2, 20, "Оба края",
+                drawPillButton(guiGraphics, x + 8 + (wRow2 + gap) * 2, r2Y, innerW - (wRow2 + gap) * 2, 20, Component.translatable("roadbuilder.guardrail_placement.both").getString(),
                         sel.getGuardrail() == ModularRoadPreset.GuardrailPlacement.BOTH, mouseX, mouseY);
 
                 ModularRoadPreset.GuardrailStyle elemStyle = sel.resolveGuardrailStyle(active);
-                String styleLabel = "Стиль: " + elemStyle.getLabel();
+                String styleLabel = Component.translatable("roadbuilder.gui.style_value", elemStyle.getLabel()).getString();
                 if (this.font.width(styleLabel) > innerW - 12) {
                     styleLabel = this.font.plainSubstrByWidth(styleLabel, innerW - 18) + "...";
                 }
                 drawSettingButton(guiGraphics, x + 8, r3Y, innerW, 20, styleLabel, mouseX, mouseY);
             } else {
                 if (!sel.getType().supportsGreenery()) {
-                    guiGraphics.drawString(this.font, "§7Деревья: газон, тротуар", x + 10, r1Y + 8, 0xFF99AABB, false);
-                    guiGraphics.drawString(this.font, "§7Кусты: + обочина", x + 10, r1Y + 22, 0xFF99AABB, false);
+                    guiGraphics.drawString(this.font, Component.translatable("roadbuilder.gui.trees_hint"), x + 10, r1Y + 8, 0xFF99AABB, false);
+                    guiGraphics.drawString(this.font, Component.translatable("roadbuilder.gui.bushes_hint"), x + 10, r1Y + 22, 0xFF99AABB, false);
                 } else {
-                    drawPillButton(guiGraphics, x + 8, r1Y, wRow1, 20, "Нет",
+                    drawPillButton(guiGraphics, x + 8, r1Y, wRow1, 20, Component.translatable("roadbuilder.guardrail_placement.none").getString(),
                             sel.getGreenery() == ModularRoadPreset.GuardrailPlacement.NONE, mouseX, mouseY);
-                    drawPillButton(guiGraphics, x + 8 + wRow1 + gap, r1Y, innerW - wRow1 - gap, 20, "По центру",
+                    drawPillButton(guiGraphics, x + 8 + wRow1 + gap, r1Y, innerW - wRow1 - gap, 20, Component.translatable("roadbuilder.guardrail_placement.center").getString(),
                             sel.getGreenery() == ModularRoadPreset.GuardrailPlacement.CENTER, mouseX, mouseY);
 
-                    drawPillButton(guiGraphics, x + 8, r2Y, wRow2, 20, "К дороге",
+                    drawPillButton(guiGraphics, x + 8, r2Y, wRow2, 20, Component.translatable("roadbuilder.guardrail_placement.inner").getString(),
                             sel.getGreenery() == ModularRoadPreset.GuardrailPlacement.INNER, mouseX, mouseY);
-                    drawPillButton(guiGraphics, x + 8 + wRow2 + gap, r2Y, wRow2, 20, "От дороги",
+                    drawPillButton(guiGraphics, x + 8 + wRow2 + gap, r2Y, wRow2, 20, Component.translatable("roadbuilder.guardrail_placement.outer").getString(),
                             sel.getGreenery() == ModularRoadPreset.GuardrailPlacement.OUTER, mouseX, mouseY);
-                    drawPillButton(guiGraphics, x + 8 + (wRow2 + gap) * 2, r2Y, innerW - (wRow2 + gap) * 2, 20, "Оба края",
+                    drawPillButton(guiGraphics, x + 8 + (wRow2 + gap) * 2, r2Y, innerW - (wRow2 + gap) * 2, 20, Component.translatable("roadbuilder.guardrail_placement.both").getString(),
                             sel.getGreenery() == ModularRoadPreset.GuardrailPlacement.BOTH, mouseX, mouseY);
 
-                    String gLabel = "Растение: " + sel.getGreeneryStyle().getLabel();
+                    String gLabel = Component.translatable("roadbuilder.gui.plant_value", sel.getGreeneryStyle().getLabel()).getString();
                     if (this.font.width(gLabel) > innerW - 12) {
                         gLabel = this.font.plainSubstrByWidth(gLabel, innerW - 18) + "...";
                     }
@@ -501,8 +493,8 @@ public class RoadPresetStudioScreen extends Screen {
             int h2 = 38;
             guiGraphics.fill(x, y2, x + panelW, y2 + h2, 0xEE1E2436);
             guiGraphics.fill(x, y2, x + panelW, y2 + 2, 0xFF354466);
-            guiGraphics.drawString(this.font, "2-й слой (барьеры / зелень)", x + 10, y2 + 7, 0xFFFFFFFF, false);
-            guiGraphics.drawString(this.font, "§7Кликните элемент снизу", x + 10, y2 + 21, 0xFF99AABB, false);
+            guiGraphics.drawString(this.font, Component.translatable("roadbuilder.gui.second_layer_title"), x + 10, y2 + 7, 0xFFFFFFFF, false);
+            guiGraphics.drawString(this.font, Component.translatable("roadbuilder.gui.second_layer_hint"), x + 10, y2 + 21, 0xFF99AABB, false);
         }
     }
 
@@ -784,7 +776,7 @@ public class RoadPresetStudioScreen extends Screen {
         if (name.contains("(")) {
             name = name.substring(0, name.indexOf("(")).trim();
         }
-        return name + " (" + elem.getWidth() + ")";
+        return Component.translatable("roadbuilder.gui.element_width", name, elem.getWidth()).getString();
     }
 
     private void renderAddDropdown(GuiGraphics guiGraphics, int mouseX, int mouseY) {

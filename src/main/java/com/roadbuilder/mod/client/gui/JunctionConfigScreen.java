@@ -20,19 +20,21 @@ import java.util.Objects;
 public class JunctionConfigScreen extends Screen {
 
     public enum DisplayStyle {
-        CITY("Городской (с переходами)", "CITY"),
-        ROUNDED("Обычный", "ROUNDED"),
-        ROUNDABOUT("Кольцевой", "ROUNDABOUT");
+        CITY("roadbuilder.junction_style.city", "CITY"),
+        ROUNDED("roadbuilder.junction_style.regular", "ROUNDED"),
+        ROUNDABOUT("roadbuilder.junction_style.roundabout", "ROUNDABOUT");
 
-        private final String label;
+        private final String translationKey;
         private final String code;
 
-        DisplayStyle(String label, String code) {
-            this.label = label;
+        DisplayStyle(String translationKey, String code) {
+            this.translationKey = translationKey;
             this.code = code;
         }
 
-        public String getLabel() { return label; }
+        public String getLabel() {
+            return net.minecraft.network.chat.Component.translatable(translationKey).getString();
+        }
         public String getCode() { return code; }
 
         public static DisplayStyle fromNode(RoadNode node) {
@@ -40,7 +42,7 @@ public class JunctionConfigScreen extends Screen {
                 return ROUNDABOUT;
             }
             String s = node.getJunctionStyle();
-            if ("ROUNDED".equalsIgnoreCase(s) || "REGULAR".equalsIgnoreCase(s) || "ОБЫЧНЫЙ".equalsIgnoreCase(s)) {
+            if ("ROUNDED".equalsIgnoreCase(s) || "REGULAR".equalsIgnoreCase(s)) {
                 return ROUNDED;
             }
             return CITY;
@@ -120,7 +122,7 @@ public class JunctionConfigScreen extends Screen {
     }
 
     private Component getStyleComponent() {
-        return Component.literal("Стиль: " + this.currentDisplayStyle.getLabel());
+        return Component.translatable("roadbuilder.gui.style_value", this.currentDisplayStyle.getLabel());
     }
 
     private void applyAndClose() {
@@ -149,11 +151,11 @@ public class JunctionConfigScreen extends Screen {
         guiGraphics.drawString(this.font, this.title, panelX + 12, panelY + 10, 0xFFECEFF4, false);
 
         // Info: connected arms
-        String armsInfo = "Подключено дорог: " + edges.size();
+        Component armsInfo = Component.translatable("roadbuilder.gui.connected_roads", edges.size());
         guiGraphics.drawString(this.font, armsInfo, panelX + 12, panelY + 28, 0xFF88C0D0, false);
 
         // Radius label
-        String radiusLabel = String.format(java.util.Locale.US, "Радиус: %.1f блоков", this.currentRadius);
+        Component radiusLabel = Component.translatable("roadbuilder.gui.radius_blocks", String.format(java.util.Locale.US, "%.1f", this.currentRadius));
         int radiusW = this.font.width(radiusLabel);
         guiGraphics.drawString(this.font, radiusLabel, centerX - radiusW / 2, panelY + 50, 0xFFFFFFFF, false);
 
